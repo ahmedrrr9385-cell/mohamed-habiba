@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ديوان العشق الملكي | حبيبة ومحمد 📜</title>
+    <style>
+        :root {
+            /* باليتة الألوان الأساسية للموقع */
+            --text-dark: #2c1a11;
+            --accent-burgundy: #6b131a;
+            --gold-antique: #b38f43;
+            --gold-glow: #e6c687;
+            --shadow-book: rgba(44, 26, 17, 0.25);
+
+            /* ========================================== */
+            /*   روابط وأسماء الصور المحلية بعد التعديل    */
+            /* ========================================== */
+            --bg-splash-avatar: url('intro-logo.jpg'); 
+            --bg-lock-url: url('book-cover.jpg');
+            --bg-main-url: url('main-bg.jpg');
+            --bg-page-url: url('paper-page.jpg');
+            --bg-scroll-url: url('paper-page.jpg');
+            --bg-card-url: url('card-bg.jpg');
+
+            /* صور ألبوم الذكريات (الفصل الأول) */
+            --img-slide-1: url('slide1.jpg');
+            --img-slide-2: url('slide2.jpg');
+            --img-slide-3: url('slide3.jpg');
+            --img-slide-4: url('slide4.jpg');
+            --img-slide-5: url('slide5.jpg');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Traditional Arabic', 'Segoe UI', serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-main-url) no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(244, 236, 216, 0.4); backdrop-filter: blur(2px); z-index: -1;
+        }
+
+        /* 1. شاشة التحميل المبدئية - تعديل الخلفية الكاملة */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-splash-avatar) no-repeat center center;
+            background-size: cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 20000;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        /* طبقة تعتيم فوق صورة الانترو عشان الأسامي واللودر يبانوا بوضوح رائع */
+        #splash-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 11, 7, 0.65); /* تعتيم سينمائي دافئ */
+            z-index: 1;
+        }
+        
+        .splash-names {
+            position: relative;
+            z-index: 2;
+            font-family: 'Great Vibes', serif;
+            font-size: 42px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px var(--gold-antique), 0 0 30px var(--accent-burgundy);
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        .royal-loader {
+            position: relative;
+            z-index: 2;
+            width: 35px; height: 35px;
+            border: 3px solid rgba(179, 143, 67, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--gold-antique);
+            animation: spinLoader 1s linear infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.97); opacity: 0.85; }
+            100% { transform: scale(1.03); opacity: 1; text-shadow: 0 0 25px var(--gold-glow), 0 0 40px var(--accent-burgundy); }
+        }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+        /* تساقط القلوب والبتلات */
+        #hearts-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; overflow: hidden;
+        }
+        .heart-petal {
+            position: absolute; font-size: 14px;
+            color: rgba(107, 19, 26, 0.4);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* زر الموسيقى المذهب */
+        .audio-control {
+            position: fixed;
+            top: 15px; left: 15px;
+            background: #fff;
+            border: 2px solid var(--gold-antique);
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 10001;
+            box-shadow: 0 4px 12px var(--shadow-book);
+            color: var(--accent-burgundy); font-size: 16px; transition: 0.3s;
+        }
+        .audio-control.playing {
+            background: var(--accent-burgundy); color: var(--gold-glow);
+            animation: pulseMusic 1.5s infinite alternate;
+        }
+        @keyframes pulseMusic { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+
+        /* 2. شاشة تسجيل الدخول */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-lock-url) no-repeat center center;
+            background-size: cover;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000; padding: 20px;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #lock-screen::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(20, 11, 7, 0.75); z-index: 1;
+        }
+
+        .lock-book {
+            position: relative; z-index: 2;
+            text-align: center; max-width: 440px; width: 100%;
+            background: rgba(30, 18, 12, 0.9);
+            border: 3px double var(--gold-antique);
+            padding: 45px 25px; border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .lock-title-en {
+            font-family: 'Great Vibes', serif;
+            font-size: 36px; color: var(--gold-glow); margin-bottom: 5px;
+        }
+        .lock-title-ar {
+            font-size: 19px; color: #f4ecd8; margin-bottom: 30px;
+            letter-spacing: 5px; font-weight: bold;
+        }
+
+        .welcome-crown-animation {
+            display: flex; align-items: center; justify-content: center;
+            gap: 25px; font-size: 35px; position: relative; margin: 25px 0;
+        }
+        .live-prince { animation: princeWalk 2.5s ease-out infinite alternate; }
+        .live-princess { animation: princessGlow 1.2s ease-in-out infinite alternate; }
+        .live-crown { position: absolute; font-size: 22px; animation: crownFloatingDrop 2.5s ease-in-out infinite; }
+
+        @keyframes princeWalk { 0% { transform: translateX(-6px); } 100% { transform: translateX(2px); } }
+        @keyframes princessGlow { 0% { filter: drop-shadow(0 0 2px var(--gold-glow)); } 100% { filter: drop-shadow(0 0 15px var(--gold-antique)); transform: scale(1.05); } }
+        @keyframes crownFloatingDrop { 0%, 100% { transform: translate(16px, -32px) rotate(-8deg); } 50% { transform: translate(16px, -18px) rotate(5deg); } }
+
+        .pass-label { color: #bfae9e; font-size: 13px; margin-bottom: 15px; display: block; line-height: 1.6; }
+        .novel-input {
+            width: 75%; padding: 12px; border: none;
+            border-bottom: 2px dashed var(--gold-antique); background: transparent;
+            font-size: 20px; text-align: center; color: #fff; outline: none;
+            margin-bottom: 35px; font-weight: bold; letter-spacing: 2px;
+        }
+
+        .novel-btn {
+            background: linear-gradient(135deg, var(--accent-burgundy), #4a0b10); 
+            color: #f4ecd8; border: 1px solid var(--gold-antique);
+            padding: 14px 45px; font-size: 13px; cursor: pointer;
+            border-radius: 4px; font-weight: bold; transition: all 0.3s;
+        }
+        .novel-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(107,19,26,0.5); }
+
+        /* 3. المحتوى الروائي الرئيسي */
+        #novel-content {
+            display: none; opacity: 0;
+            transition: opacity 1.2s ease;
+            max-width: 520px; width: 100%; text-align: center; padding-top: 20px; z-index: 5;
+        }
+
+        header h1 { font-weight: bold; color: var(--accent-burgundy); font-size: 26px; }
+        .novel-separator { font-size: 18px; color: var(--gold-antique); margin: 5px 0 15px; }
+
+        .love-timer {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            border: 1px solid rgba(179, 143, 67, 0.4);
+            border-right: 4px solid var(--accent-burgundy); border-left: 4px solid var(--accent-burgundy);
+            padding: 14px; border-radius: 4px; margin: 15px 0;
+            font-size: 13px; color: var(--text-dark);
+            box-shadow: 0 6px 15px var(--shadow-book);
+        }
+
+        .novel-nav {
+            display: flex; overflow-x: auto; white-space: nowrap;
+            gap: 10px; margin: 25px 0 20px; padding-bottom: 10px;
+        }
+        .nav-link {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            border: 1px solid rgba(179, 143, 67, 0.3);
+            color: var(--text-dark); font-size: 12px; font-weight: bold; cursor: pointer;
+            padding: 10px 18px; border-radius: 4px; transition: 0.3s;
+        }
+        .nav-link.active { 
+            color: #fff; background: var(--accent-burgundy); 
+            border-color: var(--gold-antique); box-shadow: 0 4px 12px rgba(107,19,26,0.3); 
+        }
+
+        .chapter-panel { display: none; }
+        .chapter-panel.active { display: block; }
+
+        .book-page {
+            background: var(--bg-page-url) no-repeat center center;
+            background-size: cover;
+            border: 1px solid rgba(179, 143, 67, 0.4);
+            padding: 30px 22px; border-radius: 6px;
+            box-shadow: 0 15px 35px var(--shadow-book);
+            position: relative;
+            animation: pageFade 0.6s ease-out forwards;
+        }
+        .book-page::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+            width: 1px; background: linear-gradient(to bottom, transparent, rgba(44, 26, 17, 0.08), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* لقطات وغزل */
+        .story-slide { display: none; }
+        .story-slide.active { display: block; }
+        
+        .slide-img-1 { background: var(--img-slide-1) no-repeat center center; background-size: cover; }
+        .slide-img-2 { background: var(--img-slide-2) no-repeat center center; background-size: cover; }
+        .slide-img-3 { background: var(--img-slide-3) no-repeat center center; background-size: cover; }
+        .slide-img-4 { background: var(--img-slide-4) no-repeat center center; background-size: cover; }
+        .slide-img-5 { background: var(--img-slide-5) no-repeat center center; background-size: cover; }
+
+        .novel-img-wrapper {
+            width: 100%; height: 330px; margin-bottom: 22px;
+            border: 4px solid #fff; border-radius: 2px;
+            box-shadow: 0 8px 20px var(--shadow-book);
+        }
+        
+        .ghazal-text { font-size: 16px; line-height: 1.9; font-style: italic; color: var(--text-dark); padding: 0 10px; font-weight: 500; }
+
+        .slide-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 25px; border-top: 1px double rgba(179, 143, 67, 0.4); padding-top: 15px; }
+        .page-turn-btn {
+            background: transparent; border: 1px solid var(--accent-burgundy);
+            color: var(--accent-burgundy); padding: 6px 16px; font-size: 12px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+        .page-turn-btn:hover { background: var(--accent-burgundy); color: #fff; }
+
+        /* كروت المقتنيات */
+        .souvenir-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 15px; }
+        .souvenir-item {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            border: 1px solid rgba(179, 143, 67, 0.3); padding: 18px 12px;
+            border-radius: 4px; cursor: pointer; text-align: center; transition: 0.3s;
+        }
+        .souvenir-item:hover { transform: translateY(-3px); border-color: var(--accent-burgundy); box-shadow: 0 8px 20px var(--shadow-book); }
+        .souvenir-icon { font-size: 28px; margin-bottom: 8px; }
+
+        /* حروف الاسم */
+        .letters-grid { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .letter-box {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            border: 1px solid rgba(179, 143, 67, 0.35); width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold;
+            cursor: pointer; border-radius: 4px; transition: 0.3s; color: var(--accent-burgundy);
+        }
+        .letter-box:hover, .letter-box.active { background: var(--accent-burgundy); color: var(--gold-glow); border-color: var(--gold-antique); }
+        #letter-story-reveal { font-size: 15px; color: var(--text-dark); margin-top: 20px; min-height: 50px; line-height: 1.8; font-style: italic; }
+
+        /* ميثاق الوعود */
+        .pledge-box {
+            background: rgba(255, 253, 247, 0.5); border: 1px solid var(--gold-antique); padding: 25px 20px;
+            border-radius: 4px; margin-top: 15px; text-align: center;
+        }
+        .seal-animation {
+            width: 65px; height: 65px; background: var(--accent-burgundy); color: var(--gold-glow);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin: 20px auto 0; box-shadow: 0 6px 15px rgba(107,19,26,0.4);
+            cursor: pointer; opacity: 0.4; transition: 0.6s; border: 2px dashed var(--gold-antique);
+        }
+        .seal-animation.signed { opacity: 1; transform: scale(1.15) rotate(360deg); border-style: solid; }
+
+        /* كروت الأسئلة والمذكرات اليومية */
+        .quiz-option-card {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            padding: 14px; border: 1px solid rgba(179, 143, 67, 0.25);
+            border-radius: 4px; margin: 12px 0; cursor: pointer; text-align: right; font-size: 14px; transition: 0.2s;
+        }
+        .quiz-option-card:hover { border-right: 4px solid var(--accent-burgundy); border-color: var(--gold-antique); }
+        
+        .daily-note-box {
+            background: var(--bg-card-url) repeat; background-size: cover;
+            padding: 16px; border-radius: 4px; border-left: 4px solid var(--gold-antique);
+            border-right: 1px solid rgba(179,143,67,0.2); margin-bottom: 20px; text-align: right;
+        }
+
+        /* لوحة الأمنيات */
+        .wish-row {
+            display: flex; align-items: center; gap: 12px; background: var(--bg-card-url) repeat; background-size: cover;
+            padding: 14px; border-radius: 4px; margin: 10px 0; text-align: right; font-size: 14px;
+            border: 1px solid rgba(179, 143, 67, 0.2);
+        }
+        .wish-checkbox { accent-color: var(--accent-burgundy); width: 17px; height: 17px; cursor: pointer; }
+
+        /* المراسيم السرية */
+        .royal-decree-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(25, 15, 10, 0.65); backdrop-filter: blur(4px);
+            z-index: 20000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: 0.4s ease; padding: 20px;
+        }
+        .royal-decree-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .royal-scroll {
+            background: var(--bg-scroll-url) no-repeat center center;
+            background-size: cover;
+            border: 2px solid var(--gold-antique); max-width: 410px; width: 100%;
+            border-radius: 4px; padding: 35px 25px; text-align: center; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            transform: scale(0.9); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .royal-decree-overlay.active .royal-scroll { transform: scale(1); }
+        .scroll-body { font-size: 16px; line-height: 1.8; font-style: italic; margin: 20px 0 25px; color: var(--text-dark); font-weight: 500; }
+
+        footer { margin: 40px 0 20px; font-size: 12px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); font-weight: bold; opacity: 0.9; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="audio-control" id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bg-track" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <div id="hearts-container"></div>
+
+    <!-- 1. شاشة التحميل التلقائية (الانترو بالخلفية الكاملة الآن) -->
+    <div id="splash-screen">
+        <div class="splash-names">Mohamed & Habiba</div>
+        <div class="royal-loader"></div>
+    </div>
+
+    <!-- 2. شاشة غلاف قفل الرواية -->
+    <div id="lock-screen">
+        <div class="lock-book">
+            <div class="lock-title-en">The Royal Chapter</div>
+            <div class="lock-title-ar">مُحَمَّد وَحَبِيبَة</div>
+            
+            <div class="welcome-crown-animation">
+                <span class="live-prince">🤵‍♂️</span>
+                <span class="live-crown">👑</span>
+                <span class="live-princess">👸🏼</span>
+            </div>
+
+            <span class="pass-label">تفضلي بإدخال تاريخنا الروائي المميّز لفك أختام الديوان المخصص لكِ (يوم/شهر):</span>
+            <input type="text" id="pass-field" class="novel-input" placeholder="23/4" autocomplete="off">
+            <br>
+            <button class="novel-btn" onclick="openBook()">فتح قفل الرواية الملكية ✨</button>
+        </div>
+    </div>
+
+    <!-- المرسوم والمنبثق السرّي -->
+    <div id="royal-overlay" class="royal-decree-overlay" onclick="closeDecree()">
+        <div class="royal-scroll" onclick="event.stopPropagation()">
+            <div style="font-size: 13px; color: var(--accent-burgundy); font-weight: bold; letter-spacing: 1px;">📜 مَرْسُومٌ مَلَكِيٌّ عَتِيق</div>
+            <div id="decree-text" class="scroll-body">..</div>
+            <button class="novel-btn" style="padding: 8px 30px; font-size: 12px;" onclick="closeDecree()">إغلاق المرسوم</button>
+        </div>
+    </div>
+
+    <!-- 3. الصفحات الداخلية للرواية -->
+    <div id="novel-content">
+        <header>
+            <h1 style="text-shadow: 0 2px 4px rgba(255,255,255,0.7);">رِوَايَةُ العُمْرِ النَّقِيّ</h1>
+            <div class="novel-separator">❦ 📜 ❦</div>
+            <div class="love-timer" id="live-timer">جاري تدوين تاريخ نبضات العشق المستمر...</div>
+            
+            <div class="novel-nav">
+                <button class="nav-link active" onclick="changeChapter('chap-gallery', this)">الفصل الأول: لقطات وغزل 📸</button>
+                <button class="nav-link" onclick="changeChapter('chap-box', this)">الفصل الثاني: صندوق المقتنيات 🎁</button>
+                <button class="nav-link" onclick="changeChapter('chap-letters', this)">الفصل الثالث: حروف العشق 🔠</button>
+                <button class="nav-link" onclick="changeChapter('chap-pledge', this)">الفصل الرابع: ميثاق الوعود 🤝</button>
+                <button class="nav-link" onclick="changeChapter('chap-wishes', this)">الفصل الخامس: لوحة الأمنيات 🌠</button>
+                <button class="nav-link" onclick="changeChapter('chap-game', this)">الفصل السادس: مقياس الهوى 🎭</button>
+            </div>
+        </header>
+
+        <!-- الفصل الأول -->
+        <div id="chap-gallery" class="chapter-panel active">
+            <div class="book-page">
+                <div class="daily-note-box">
+                    <span style="font-size: 12px; color: var(--accent-burgundy); font-weight: bold; display: block; margin-bottom: 4px;">✨ حبر اليوم المخصص لكِ:</span>
+                    <p id="daily-text" style="font-size: 14px; font-style: italic; color: var(--text-dark);"></p>
+                </div>
+
+                <div class="story-slide active">
+                    <div class="novel-img-wrapper slide-img-1"></div>
+                    <div class="ghazal-text">"عيناكِ يا حبيبة روايةٌ كونيةٌ، عجزَ محمد عن صياغةِ سطرٍ واحدٍ يصفُ عمقَ الطمأنينةِ فيها حين تلتقي بعينيه."</div>
+                </div>
+                <div class="story-slide">
+                    <div class="novel-img-wrapper slide-img-2"></div>
+                    <div class="ghazal-text">"ضحكتكِ الفاتنة بمثابةِ إعلانِ السلامِ العالمي في قلب محمد، تخرسُ ضوضاءَ الكونِ وتزرعُ الياسمينَ في صدري الحالم."</div>
+                </div>
+                <div class="story-slide">
+                    <div class="novel-img-wrapper slide-img-3"></div>
+                    <div class="ghazal-text">"خُلقتِ رقيقةً يا حبيبة، كأنكِ أُخذتِ من دُعاءِ أمٍّ مستجاب في ليلةِ قدرٍ، فجئتِ لتكوني أجملَ أقدار محمد وأرقَّ تفاصيلي."</div>
+                </div>
+                <div class="story-slide">
+                    <div class="novel-img-wrapper slide-img-4"></div>
+                    <div class="ghazal-text">"حديثي معكِ يشبهُ الجلوسَ أمام مدفأةٍ حطبيّة في ليلةٍ شتويّةٍ قارسة، دفءٌ لا ينتهي، وأمانٌ منحه الله لمحمد بقربكِ."</div>
+                </div>
+                <div class="story-slide">
+                    <div class="novel-img-wrapper slide-img-5"></div>
+                    <div class="ghazal-text">"وإني أحبكِ بقلبٍ لا يرى في الوجودِ سواكِ، وعدٌ أبديٌ نقشتهُ على جدارِ روحي، أن يظلَّ محمد لحبيبة سنداً وأماناً حتى نهاية الأزمان ♥."</div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="page-turn-btn" onclick="moveSlide(-1)">← الفصل السابق</button>
+                    <span style="font-size: 13px; color: var(--gold-antique); font-weight: bold;" id="page-num">صفحة 1 / 5</span>
+                    <button class="page-turn-btn" onclick="moveSlide(1)">الفصل التالي →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- الفصل الثاني -->
+        <div id="chap-box" class="chapter-panel">
+            <div class="book-page">
+                <h3 style="color: var(--accent-burgundy); font-size: 17px; margin-bottom: 10px;">🎁 صندوق المقتنيات والرموز السرية</h3>
+                <div class="souvenir-grid">
+                    <div class="souvenir-item" onclick="openRoyalDecree('فنجان القهوة المشترك ☕', 'كل فنجان قهوة معكِ هو جلسة ملكية فاخرة يفرّ فيها عقلي من ضجيج العالم ليسكن في هدوء تفاصيلكِ العذبة يا حبيبة.')">
+                        <div class="souvenir-icon">☕</div>
+                        <div style="font-size: 14px; font-weight: bold;">فنجان القهوة</div>
+                    </div>
+                    <div class="souvenir-item" onclick="openRoyalDecree('أول هدية متبادلة 💝', 'لم تكن مجرد هدية مادية، بل كانت صك ملكية متبادل، أودعتِ فيه جزءاً من رقتكِ في قلب محمد للأبد.')">
+                        <div class="souvenir-icon">💝</div>
+                        <div style="font-size: 14px; font-weight: bold;">أول هدية</div>
+                    </div>
+                    <div class="souvenir-item" onclick="openRoyalDecree('أغنيتنا الدافئة 🎵', 'حينما تعزف أوتار هذه الأغنية، أغمض عيني فأراكِ أمامي وكأن النغمات ما خُلقت إلا لتصف نبضات قلبي حين تنطقين باسمي.')">
+                        <div class="souvenir-icon">🎵</div>
+                        <div style="font-size: 14px; font-weight: bold;">أغنيتنا الخاصة</div>
+                    </div>
+                    <div class="souvenir-item" onclick="openRoyalDecree('الوردة الأبدية 🌹', 'تموت كل ورود الأرض وتجف أوراقها، إلا الوردة التي سقتها كلماتكِ ونظرات عينيكِ، تظل تفوح بالجمال داخل ذاكرتي.')">
+                        <div class="souvenir-icon">🌹</div>
+                        <div style="font-size: 14px; font-weight: bold;">الوردة المجففة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الفصل الثالث -->
+        <div id="chap-letters" class="chapter-panel">
+            <div class="book-page">
+                <h3 style="color: var(--accent-burgundy); font-size: 17px; margin-bottom: 10px;">🔠 أسرار وجمال حروف اسمكِ</h3>
+                <div class="letters-grid">
+                    <div class="letter-box" onclick="revealLetter('ح', 'حياتي وحكايتي وحبر قصائدي.. أنتِ باختصار اختصار لكل المفردات الجميلة في عالمي.', this)">ح</div>
+                    <div class="letter-box" onclick="revealLetter('ب', 'بين كل نساء الأرض، اختاركِ قلبي لتكوني النبض والملجأ والموطن الدافئ والأبدي لي.', this)">ب</div>
+                    <div class="letter-box" onclick="revealLetter('ي', 'يا ياسمينةً تفوح نادراً بنقائها، حضوركِ في دنيتي ربيعٌ مستمر يمحو كل أيام التعب والغياب.', this)">ي</div>
+                    <div class="letter-box" onclick="revealLetter('بـ', 'بريق عينيكِ اللامعتين هو البوصلة الوحيدة التي ترشدني للحب والسلام كلما شعرت بالضياع.', this)">ب</div>
+                    <div class="letter-box" onclick="revealLetter('ة', 'التاء المربوطة التي عقدت روحي بروحكِ للأبد، خاتمة كل دعاء جميل، وأجمل بداية ونهاية.', this)">ة</div>
+                </div>
+                <div id="letter-story-reveal">✨ انقري فوق أحد الحروف لفض أسراره الروائية...</div>
+            </div>
+        </div>
+
+        <!-- الفصل الرابع -->
+        <div id="chap-pledge" class="chapter-panel">
+            <div class="book-page">
+                <h3 style="color: var(--accent-burgundy); font-size: 17px; margin-bottom: 10px;">🤝 مِيثَاقُ العَهْدِ والأَمَانِ المَلَكِيّ</h3>
+                <div class="pledge-box">
+                    <p style="font-size: 15px; line-height: 1.9; font-style: italic; color: var(--text-dark);">
+                        "أنا المحب محمد، أعاهد الله ثم أعاهدكِ يا حبيبة، أن أكون لكِ سنداً لا يميل، وأماناً لا ينتهي، وأن يظل قلبكِ موطني الأوحد وملاذي الآمن في هذا الكون طالما حييت."
+                    </p>
+                    <div id="royal-seal" class="seal-animation" onclick="signPledge()">📜</div>
+                    <div id="seal-status" style="font-size: 12px; margin-top: 10px; color: var(--gold-antique); font-weight: bold;">اضغطي لختم الوعد الأبدي بالقسم الملكي</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الفصل الخامس -->
+        <div id="chap-wishes" class="chapter-panel">
+            <div class="book-page">
+                <h3 style="color: var(--accent-burgundy); font-size: 17px; margin-bottom: 10px;">🌠 فصول سنكتبها معاً</h3>
+                <div class="wish-row">
+                    <input type="checkbox" class="wish-checkbox" checked>
+                    <span>أن يجمعنا الله على خير ونبدأ بتوثيق حكايتنا المذهلة للأبد.</span>
+                </div>
+                <div class="wish-row"><input type="checkbox" class="wish-checkbox"><span>رحلة ومغامرة هادئة إلى مكان يملؤه الهدوء والياسمين كقلبكِ.</span></div>
+                <div class="wish-row"><input type="checkbox" class="wish-checkbox"><span>افتتاح صالوننا الإبداعي والثقافي الصغير داخل بيتنا الملكي الخاص.</span></div>
+                <div class="wish-row"><input type="checkbox" class="wish-checkbox"><span>ألا نبيت ليلة واحدة وفي صدرينا عتب، فالحياة بقربكِ أثمن من أي زعل.</span></div>
+            </div>
+        </div>
+
+        <!-- الفصل السادس -->
+        <div id="chap-game" class="chapter-panel">
+            <div class="book-page">
+                <h3 style="color: var(--accent-burgundy); font-size: 17px; margin-bottom: 12px;">🎭 مقياس التفاهم والوئام الروائي</h3>
+                <div style="font-weight: bold; font-size: 14px; margin-bottom: 15px; color: var(--text-dark);">إذا خُيّرتِ بين قضاء يوم كامل في نقاش كرييتف ومشاکسة مع محمد، أو امتلاك قصر ملكي فخم?</div>
+                <div class="quiz-option-card" onclick="openRoyalDecree('يا لرقّتكِ البالغة يا حبيبة! 😍❤', 'اختيار يثبت أنكِ تعشقين تفاصيل روح محمد قبل الماديات، أحبكِ جداً والمقاييس كلها تثبت انتمائي الكلي المطلق لكِ!')">أ) النقاش والمشاكسة الفنية معك طبعاً يا محمد.</div>
+                <div class="quiz-option-card" onclick="openRoyalDecree('العناد الجميل اللطيف! 😜❣', 'محمد يعلمُ علم اليقين أنكِ اخترتِ هذا عناداً ومشاكسةً، وهذا العناد بالذات هو ما يفتن قلبي ويجعل دنيتي حلوة بكِ!')">ب) القصر الملكي طبعاً! (عناداً ومشاكسة وعناد دلال).</div>
+                <div class="quiz-option-card" onclick="openRoyalDecree('ذكاءٌ روائيٌّ ملكي فخم! 🏰👑❤', 'نعم، القصرُ لا يزهو ولا يكتمل جماله إلا بكِ وبوجودكِ يا ملكة قلبي، وصالوننا الكرييتف لا يضيء إلا بنور وجهكِ البهي!')">ج) نأخذ القصر الملكي الفخم ونفتتح داخلله صالوننا معاً.</div>
+            </div>
+        </div>
+
+        <footer>
+            نُقشت الكلمات بمداد النبض والإبداع الكلاسيكي من محمد إلى ملكة قلبه حبيبة • 2026
+        </footer>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                splash.style.transform = 'scale(1.03)';
+                setTimeout(() => { splash.style.display = 'none'; }, 1000);
+            }, 3500);
+        });
+
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartSymbols = ['♥', '❦', '📜', '🌹', '✨'];
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-petal');
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            heart.style.fontSize = Math.random() * 8 + 12 + 'px';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+        setInterval(createHeart, 450);
+
+        function toggleMusic() {
+            const track = document.getElementById('bg-track');
+            const btn = document.getElementById('music-btn');
+            if (track.paused) {
+                track.play().catch(e => console.log("تفاعل مطلوب"));
+                btn.classList.add('playing');
+            } else {
+                track.pause();
+                btn.classList.remove('playing');
+            }
+        }
+
+        const dailyTexts = {
+            0: "بداية أسبوع جديدة مع قلبكِ النقي.. دامت طمأنينة محمد مستقرة في عينيكِ يا حبيبة. ✨",
+            1: "أنتِ لستِ يوماً عادياً في حياتي، حضوركِ يمنح أيامي العادية فخامة الملوك وصيغ الروايات. 📜",
+            2: "كلما تعمقت في نقاشاتنا الإبداعية والمشاكسة معكِ، أيقنت أنكِ أثمن جوهرة أهداها القدر لي. 💎",
+            3: "نصف الأسبوع مضى، ونبضات حبكِ بقلبي لا تعرف أنصاف الحلول، كاملة متكاملة في صدري. 🌌",
+            4: "الخميس الدافئ يكتمل بمجرد الاستماع لصوتكِ أو قراءة كلماتكِ الرقيقة العذبة العبقرية. 🎵",
+            5: "جمعة مباركة مليئة بالدعوات الصادقة الني أرفعها للسماء، أن يحفظكِ الله لمحمد سنداً أبدياً. 🌹",
+            6: "نهاية الأسبوع فرصة لنرتاح من ضجيج البشر، ونسكن معاً في ديوان عشقنا الهادئ الخاص. 🏰"
+        };
+        document.getElementById('daily-text').innerText = dailyTexts[new Date().getDay()];
+
+        const startDate = new Date("April 23, 2026 00:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("live-timer").innerHTML = `مضى على تعارفنا وعشقنا السنادي: <b>${days} يوماً</b> و<b>${hours} ساعة</b> و<b>${minutes} دقيقة</b> و<b>${seconds} ثانية</b> ♥`;
+        }, 1000);
+
+        function openBook() {
+            const pass = document.getElementById("pass-field").value.trim();
+            if (pass === "23/4" || pass === "23-4") {
+                const lock = document.getElementById("lock-screen");
+                const content = document.getElementById("novel-content");
+                lock.style.opacity = "0";
+                lock.style.transform = "scale(0.96)";
+                setTimeout(() => {
+                    lock.style.display = "none";
+                    content.style.display = "block";
+                    setTimeout(() => { content.style.opacity = "1"; }, 50);
+                }, 800);
+            } else {
+                alert("الأختام الملكية لا تفتح لرمز خاطئ يا حبيبة.. تذكري تاريخنا الروائي المميّز! 📜");
+            }
+        }
+
+        function changeChapter(chapId, btn) {
+            document.querySelectorAll('.chapter-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+            document.getElementById(chapId).classList.add('active');
+            btn.classList.add('active');
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.story-slide');
+        const indicator = document.getElementById('page-num');
+        function moveSlide(dir) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += dir;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            slides[currentSlide].classList.add('active');
+            indicator.innerText = `صفحة ${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function revealLetter(letter, text, element) {
+            document.querySelectorAll('.letter-box').forEach(b => b.classList.remove('active'));
+            element.classList.add('active');
+            const display = document.getElementById("letter-story-reveal");
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerHTML = `<strong>حرف [${letter}]:</strong> ${text}`;
+                display.style.opacity = 1;
+            }, 150);
+        }
+
+        function signPledge() {
+            const seal = document.getElementById('royal-seal');
+            const status = document.getElementById('seal-status');
+            seal.classList.add('signed');
+            seal.innerHTML = '❤️';
+            status.innerHTML = '🔒 تم ختم وتوثيق العهد والميثاق الأبدي في قلوبنا بمداد الحبر الملكي!';
+            status.style.color = 'var(--accent-burgundy)';
+        }
+
+        function openRoyalDecree(title, text) {
+            const overlay = document.getElementById("royal-overlay");
+            const body = document.getElementById("decree-text");
+            body.innerHTML = `<strong style="color:var(--accent-burgundy); font-size:18px; display:block; margin-bottom:12px;">${title}</strong>${text}`;
+            overlay.classList.add("active");
+        }
+        function closeDecree() { document.getElementById("royal-overlay").classList.remove("active"); }
+    </script>
+</body>
+</html>
